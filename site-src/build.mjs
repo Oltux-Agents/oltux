@@ -35,7 +35,7 @@ const BURNER_URL = `https://robinhoodchain.blockscout.com/address/${BURNER}`;
 const DEV_WALLET = "0x84b7EAC07E2Ee399bb5ae55bA3bB5C7D9a9691a7";
 const xLink = (cls = "xl") => `<a class="${cls}" href="${X_URL}" target="_blank" rel="noopener" aria-label="OLTUX on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.9 2h6.4l4.4 5.9L18.9 2Zm-1.1 18.1h1.7L8.3 3.8H6.5l11.3 16.3Z"/></svg></a>`;
 
-const caChip = `<button class="ca" type="button" data-copy="{CA}" title="Copy contract address"><span class="ca-t">$OLTUX</span><span class="ca-a mono" data-ca>{CA}</span><span class="ca-c">Copy</span></button>`;
+const caChip = `<button class="ca" type="button" data-copy="0xDC8c1A108B8263325440fAEc71EDDDf521649834" title="Copy contract address"><span class="ca-t">$OLTUX</span><span class="ca-a mono" data-ca>0xDC8c1A108B8263325440fAEc71EDDDf521649834</span><span class="ca-c">Copy</span></button>`;
 
 function layout({ path: p, title, description, body, paper = false, scripts = "" }) {
   const nav = NAV.map(([href, label]) => `<a href="${href}"${p.startsWith(href) ? ' aria-current="page"' : ""}>${label}</a>`).join("");
@@ -57,7 +57,7 @@ function layout({ path: p, title, description, body, paper = false, scripts = ""
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/app.css">
-<script>window.OLTUX={ca:"{CA}"};</script>
+<script>window.OLTUX={ca:"0xDC8c1A108B8263325440fAEc71EDDDf521649834"};</script>
 </head>
 <body${paper ? ' class="paper-page"' : ""}>
 <a class="skip" href="#main">Skip to content</a>
@@ -512,7 +512,7 @@ add("/token/", {
 <section class="wrap page-h">
   ${label("TOKEN")}
   <h1 class="h1">$OLTUX</h1>
-  <p class="lede">The 3% creator fee on $OLTUX trades goes to one contract with no owner. Its code is verified on Sourcify, so the split below is enforced by the contract, not by us.</p>
+  <p class="lede">The 2% creator fee on $OLTUX trades goes to one contract with no owner. Its code is verified on Sourcify, so the split below is enforced by the contract, not by us.</p>
   <p>${caChip}</p>
 </section>
 <section class="wrap">

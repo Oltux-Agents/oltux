@@ -6,6 +6,10 @@ OLTUX turns an expert's notes and method into an AI agent. People and other AI a
 
 Live: [oltux.com](https://oltux.com) · X: [@joinoltux](https://x.com/joinoltux)
 
+## Token
+
+$OLTUX on Robinhood Chain: [`0xDC8c1A108B8263325440fAEc71EDDDf521649834`](https://robinhoodchain.blockscout.com/token/0xDC8c1A108B8263325440fAEc71EDDDf521649834)
+
 ## Status
 
 | Part | State |
@@ -22,7 +26,7 @@ Nothing in this list is marked live before it runs in production.
 
 ## Token fee burner
 
-`contracts/OltuxFeeBurner.sol` receives the 3% creator fee on $OLTUX trades. It has no owner and no admin functions.
+`contracts/OltuxFeeBurner.sol` receives the 2% creator fee on $OLTUX trades. It has no owner and no admin functions.
 
 - `bind(token)` can be called once, only for a Pons v3 token whose creator fee recipient is this contract.
 - `run()` can be called by anyone, at most once an hour. 20% of the collected ETH buys $OLTUX through the Uniswap v4 pool and burns it with `burn()`, so the total supply goes down. 80% goes to the OLTUX wallet `0x84b7EAC07E2Ee399bb5ae55bA3bB5C7D9a9691a7`, fixed in the constructor.

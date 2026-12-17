@@ -331,7 +331,7 @@ select option{color:#0B0E17}
 .jobs .h3{font:750 22px var(--sans);margin:0 0 6px}
 .jobs p{margin:0;color:var(--fg2)}
 .state{font-size:13px;color:var(--fg2);border:1px solid var(--line2);padding:6px 12px;border-radius:999px;white-space:nowrap}
-.state.live{color:#0B0E17;background:var(--lime);border-color:var(--lime)}
+.state.live,.jobs li>.state.live{color:#0B0E17;background:var(--lime);border-color:var(--lime)}
 
 /* docs */
 .docs-g{display:grid;grid-template-columns:200px 1fr;gap:56px;padding-top:80px}
