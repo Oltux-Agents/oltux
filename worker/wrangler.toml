@@ -1,0 +1,22 @@
+name = "oltux"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[assets]
+directory = "../site"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+run_worker_first = ["/v1/*"]
+
+[[kv_namespaces]]
+binding = "KV"
+id = "f3a1909746004a43b210cb70dd398fc9"
+
+[vars]
+SITE_URL = "https://oltux.com"
+LLM_PROVIDER = "openai"
+RUNS_PER_IP_HOUR = "8"
+FREE_RUNS_PER_DAY = "1500"
