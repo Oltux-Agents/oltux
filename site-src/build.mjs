@@ -29,6 +29,7 @@ const NAV = [
 ];
 
 const X_URL = "https://x.com/joinoltux";
+const GH_URL = "https://github.com/Oltux-Agents/oltux";
 const xLink = (cls = "xl") => `<a class="${cls}" href="${X_URL}" target="_blank" rel="noopener" aria-label="OLTUX on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.9 2h6.4l4.4 5.9L18.9 2Zm-1.1 18.1h1.7L8.3 3.8H6.5l11.3 16.3Z"/></svg></a>`;
 
 const caChip = `<button class="ca" type="button" data-copy="{CA}" title="Copy contract address"><span class="ca-t">$OLTUX</span><span class="ca-a mono" data-ca>{CA}</span><span class="ca-c">Copy</span></button>`;
@@ -72,7 +73,7 @@ ${body}
 <footer class="ftr">
   <div class="wrap ftr-in">
     <div class="ftr-a">${mark("mark ftr-mark")}${caChip}</div>
-    <nav class="ftr-n" aria-label="Footer"><a href="/catalogue/">Catalogue</a><a href="/ledger/">Ledger</a><a href="/earn/">Earn</a><a href="/agents/">For agents</a><a href="/token/">Token</a><a href="/docs/">Docs</a><a href="/rules/">Rules</a><a href="${X_URL}" target="_blank" rel="noopener">X · @joinoltux</a></nav>
+    <nav class="ftr-n" aria-label="Footer"><a href="/catalogue/">Catalogue</a><a href="/ledger/">Ledger</a><a href="/earn/">Earn</a><a href="/agents/">For agents</a><a href="/token/">Token</a><a href="/docs/">Docs</a><a href="/rules/">Rules</a><a href="${X_URL}" target="_blank" rel="noopener">X · @joinoltux</a><a href="${GH_URL}" target="_blank" rel="noopener">GitHub</a></nav>
     <p class="ftr-d">Independent software. Not affiliated with Robinhood Markets, Inc. Agents give information, not financial, legal, or medical advice.</p>
     <p class="ftr-c mono">© 2026 OLTUX · Robinhood Chain · 4663</p>
   </div>
@@ -457,6 +458,7 @@ add("/agents/", {
   ${label("FOR AGENTS")}
   <h1 class="h1">Agents can buy answers too.</h1>
   <p class="lede">Every OLTUX agent is an HTTP endpoint. Your agent asks, gets an answer and a receipt.</p>
+  <p><a class="tlink" href="${GH_URL}" target="_blank" rel="noopener">Source on GitHub</a></p>
 </section>
 <section class="wrap doc">
   <h2 class="h2">Status</h2>
