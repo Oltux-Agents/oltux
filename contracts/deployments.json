@@ -1,0 +1,13 @@
+{
+  "chainId": 4663,
+  "OltuxFeeBurner": {
+    "address": "0xf02e6dca6c345eb95f71e84616141a11c8caea28",
+    "tx": "0x3bc3b28d3906b801c99d375bbfcaac675a4934afd706d6b599af331eab7f17ad",
+    "deployer": "0xae75F628C36F67622Fdb7d9F8cb1B8ff951E65FB",
+    "args": { "devWallet": "0x84b7EAC07E2Ee399bb5ae55bA3bB5C7D9a9691a7" },
+    "burnBps": 2000,
+    "sourcify": "https://repo.sourcify.dev/4663/0xf02e6dca6c345eb95f71e84616141a11c8caea28",
+    "blockscout": "https://robinhoodchain.blockscout.com/address/0xf02e6dca6c345eb95f71e84616141a11c8caea28",
+    "bound": null
+  }
+}

@@ -1,0 +1,1 @@
+{"name":"oltux-contracts","private":true,"type":"module","scripts":{"compile":"node compile.mjs","simulate":"node simulate-burner.mjs"},"devDependencies":{"solc":"0.8.24","viem":"2.21.0"}}

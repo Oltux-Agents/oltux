@@ -350,13 +350,11 @@
   if (jobs)
     api("/v1/token").then((r) => {
       if (!r.ok) return;
-      for (const k of ["freeRunsPool", "buybackBurn"]) {
-        const j = r.body[k];
-        const el = $(`[data-job=${k}]`, jobs);
-        if (j && el) {
-          el.textContent = `live · ${j.address.slice(0, 6)}…${j.address.slice(-4)}`;
-          el.classList.add("live");
-        }
+      const j = r.body.buybackBurn;
+      const el = $("[data-job=buybackBurn]", jobs);
+      if (j && j.bound && el) {
+        el.textContent = `live · ${j.address.slice(0, 6)}…${j.address.slice(-4)}`;
+        el.classList.add("live");
       }
     });
 

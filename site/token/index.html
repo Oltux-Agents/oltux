@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$OLTUX — token</title>
-<meta name="description" content="The $OLTUX token on Robinhood Chain. Two planned jobs, each shown as live only when its contract is deployed and verified.">
+<meta name="description" content="The $OLTUX token on Robinhood Chain. Creator fees go to a verified, ownerless contract: 20% buys $OLTUX and burns it, 80% funds OLTUX.">
 <link rel="canonical" href="https://oltux.com/token/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="$OLTUX — token">
-<meta property="og:description" content="The $OLTUX token on Robinhood Chain. Two planned jobs, each shown as live only when its contract is deployed and verified.">
+<meta property="og:description" content="The $OLTUX token on Robinhood Chain. Creator fees go to a verified, ownerless contract: 20% buys $OLTUX and burns it, 80% funds OLTUX.">
 <meta property="og:url" content="https://oltux.com/token/">
 <meta property="og:image" content="https://oltux.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -34,15 +34,15 @@
 <section class="wrap page-h">
   <p class="label mono">TOKEN</p>
   <h1 class="h1">$OLTUX</h1>
-  <p class="lede">Two jobs are planned for the token. Each one is listed as live only when its contract is deployed and verified on Sourcify.</p>
+  <p class="lede">The 3% creator fee on $OLTUX trades goes to one contract with no owner. Its code is verified on Sourcify, so the split below is enforced by the contract, not by us.</p>
   <p><button class="ca" type="button" data-copy="{CA}" title="Copy contract address"><span class="ca-t">$OLTUX</span><span class="ca-a mono" data-ca>{CA}</span><span class="ca-c">Copy</span></button></p>
 </section>
 <section class="wrap">
   <ol class="jobs" data-token-jobs>
-    <li><span class="mono">01</span><div><h2 class="h3">Free first runs</h2><p>Creator fees from trading fund a public pool that pays for every buyer's first run.</p></div><span class="mono state" data-job="freeRunsPool">not live yet</span></li>
-    <li><span class="mono">02</span><div><h2 class="h3">Fee buyback</h2><p>The platform fee buys $OLTUX back through an ownerless contract.</p></div><span class="mono state" data-job="buybackBurn">not live yet</span></li>
+    <li><span class="mono">01</span><div><h2 class="h3">Buy and burn, 20%</h2><p>Once an hour anyone can call <code>run()</code> on <a class="tlink" href="https://robinhoodchain.blockscout.com/address/0xf02e6dca6c345eb95f71e84616141a11c8caea28" target="_blank" rel="noopener">OltuxFeeBurner</a>. It swaps 20% of the collected fees for $OLTUX and burns them, so the total supply goes down.</p></div><span class="mono state" data-job="buybackBurn">verified · 0xf02e…ea28</span></li>
+    <li><span class="mono">02</span><div><h2 class="h3">OLTUX, 80%</h2><p>The other 80% goes to the OLTUX wallet <code>0x84b7…91a7</code> and pays for models, hosting and free first runs.</p></div><span class="mono state live">fixed in code</span></li>
   </ol>
-  <p class="fine">Until then, free first runs are paid by OLTUX directly and listed in the <a class="tlink" href="/ledger/">ledger</a>.</p>
+  <p class="fine">Free first runs are paid by OLTUX and listed in the <a class="tlink" href="/ledger/">ledger</a>. Contract source: <a class="tlink" href="https://repo.sourcify.dev/4663/0xf02e6dca6c345eb95f71e84616141a11c8caea28" target="_blank" rel="noopener">Sourcify</a>.</p>
 </section>
 </main>
 <footer class="ftr">

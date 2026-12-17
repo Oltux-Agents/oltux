@@ -192,12 +192,42 @@ async function handleApi(req, env, url) {
   if (p === "/v1/token") {
     return json({
       ca: env.TOKEN_CA || null,
-      freeRunsPool: env.FREE_RUNS_POOL ? { address: env.FREE_RUNS_POOL } : null,
-      buybackBurn: env.BUYBACK_BURN ? { address: env.BUYBACK_BURN } : null,
+      buybackBurn: env.BUYBACK_BURN ? await burnerState(env) : null,
     });
   }
 
   return json({ error: "not_found" }, 404);
+}
+
+const RPCS = [
+  "https://robinhood-rpc.publicnode.com",
+  "https://robinhood.drpc.org",
+  "https://rpc.mainnet.chain.robinhood.com",
+  "https://robinhood.rpc.blxrbdn.com",
+];
+
+async function burnerState(env) {
+  const address = env.BUYBACK_BURN;
+  const out = { address, burnBps: 2000, devBps: 8000, verified: `https://repo.sourcify.dev/4663/${address}`, token: null, bound: null };
+  const rpcs = [env.CHAIN_RPC, ...RPCS].filter(Boolean);
+  for (const rpc of rpcs) {
+    try {
+      const r = await fetch(rpc, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: address, data: "0xfc0c546a" }, "latest"] }),
+        signal: AbortSignal.timeout(3000),
+      });
+      const res = (await r.json()).result;
+      if (typeof res === "string" && res.length >= 66) {
+        const token = "0x" + res.slice(-40);
+        out.bound = !/^0x0{40}$/.test(token);
+        out.token = out.bound ? token : null;
+        return out;
+      }
+    } catch {}
+  }
+  return out;
 }
 
 export default {
